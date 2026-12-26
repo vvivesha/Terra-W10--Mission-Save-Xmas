@@ -8,6 +8,8 @@ festive_color_dark = "#A76D60"
 festive_color_light = "#CEB8B8"
 theme_colors_light = ["#CEB8B8", "#A76D60", "#F2D0A4", "#FFECCC", "#C8D6AF", "#DFEFCA", "#AFC2D5", "#92C9B1", "#FBB02D", "#9F8082"]
 theme_colors_dark = ["#A4303F", "#870058", "#002642", "#3F6C51", "#1F1A38", "#141113", "#32453D", "#0E251B", "#2D2440", "#224870"]
+for_bottom = False
+
 
 ready = False
 instant_trace = True
@@ -85,6 +87,8 @@ l = turtle.Turtle()  #lighting-effect-turtle
 e = turtle.Turtle()  #elfs-turtle
 s = turtle.Turtle()  #sides-turtle
 sp = turtle.Turtle()   #spikes-turtle
+bg = turtle.Turtle()  #background-turtle
+p = turtle.Turtle()  #puzzle-level-up-turtle
 
 #sys-turtles:
 ff = turtle.Turtle()  #floor but by sys only
@@ -99,6 +103,7 @@ s.hideturtle()
 ff.hideturtle()
 f.hideturtle()
 sp.hideturtle()
+bg.hideturtle()
 
 construction_site_1 = (-20, 0)  #construction sites' y-values hopefully always same value at elast for first/first few stage(s)
 current_construction_site = construction_site_1
@@ -109,16 +114,7 @@ def fps():
         screen.update()
         screen.ontimer(fps, 16)
 
-fps()
-
-def next_level():
-    global level_up
-    global puzzle_number
-    if level_up == True:
-        puzzle_number += 1
-        level_up = False
-        return
-        
+fps()   
 
 def obstacle_checker():
     global hole_patched
@@ -159,24 +155,62 @@ def e_appearance():
     e.shapesize(stretch_wid = size, stretch_len = size, outline = 2)
     return
 
+def bg_presets():
+    global for_bottom
+    bg.hideturtle()
+    bg.penup()
+    bg.seth(0)
+    bg.left(90)
+    bg.shape("square")
+    bg.shapesize(stretch_wid = 20, stretch_len = 10, outline = 1)
+    if for_bottom == True:
+        bg.goto(0, d_max)
+        bg.color("#06060a", "#06060a")  #dark indigo/navy/purplish color
+        for_bottom = False
+        return
+    if for_bottom == False:
+        bg.goto(0, u_max + 100)
+        bg.color("#3b3b67", "#3b3b67")  #light indigo/navy/ purplish color
+        for_bottom = True
+        return
+
+def bg_bottom():
+    global spike_spawntime
+    global for_bottom
+    for_bottome = True
+    if spike_spawntime == True:
+        bg_presets()
+        bg.stamp()
+        bg_presets()
+        bg.stamp()
+
 def sp_presets():
     global spike_spawntime
+    spike_spawntime = True
+    bg_presets()
     sp.hideturtle()
     sp.penup()
     sp.color("gray", "gray")
     sp.shape("triangle")
-    sp.shapesize(stretch_wid = 3, stretch_len = 4, outline = 1)
+    sp.shapesize(stretch_wid = 2, stretch_len = 4, outline = 1)
     sp.goto(sp_leftmost)
     sp.seth(0)
     sp.left(90)
+    sp.backward(50)
+    sp.seth(0)
+    sp.left(90)
+    sp.backward(50)
+    bg_bottom()
     if spike_spawntime == True:
         for spikes in range(20):
             sp.stamp()
-            sp.right(90)
+            #sp.right(90)
             sp.seth(0)
+            sp.forward(30)
             sp.left(90)
-            spike_spawntime = False
             screen.update()
+        spike_spawntime = False
+
 
 
 #e_presets()
@@ -378,6 +412,7 @@ def puzzle_1():
 def puzzle_2():
     global puzzle_number
     global instant_trace
+    next_level()
     puzzle_number = 2
     sides()
     sp_presets()
@@ -513,6 +548,34 @@ def loading_done():
     fps()
     l_presets()
     t_presets()
+
+def p_presets():
+    global level_text
+    global puzzle_number
+    lvl_text_choices = ["Puzzle " + str(puzzle_number) + "!", "Next puzzle!", "Santa\'s watching...", "nice!"]
+    level_text = random.choice(lvl_text_choices)
+    p.hideturtle()
+    p.penup()
+    p.color("white", "white")
+    p.goto(0, 100)
+
+def p_clear():
+    p.clear()
+
+def next_level():
+    global level_up
+    global puzzle_number
+    if level_up == True:
+        puzzle_number += 1
+        level_up = False
+        p_presets()
+        p.write(level_text, align = "center", font = ("Courier New", 15, "italic"))
+        screen.ontimer(p_clear, 3000)
+        if puzzle_number == 2:
+            puzzle_2()
+        # if puzzle_number == 3:
+        #     puzzle_3()
+        return
 
 loading_done()
 
