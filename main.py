@@ -20,7 +20,7 @@ elves = 3
 
 floor_length = 50
 hole_made = False
-stair_amount = 5
+stair_amount = 0
 
 #festive_color = "#A76D60"
 
@@ -106,6 +106,7 @@ s = turtle.Turtle()  #sides-turtle
 sp = turtle.Turtle()   #spikes-turtle
 bg = turtle.Turtle()  #background-turtle
 p = turtle.Turtle()  #puzzle-level-up-turtle
+m = turtle.Turtle()  #marker-turtle (to get dynamic coordinates; dynamic initially, constant afterwards yay)
 
 #sys-turtles:
 ff = turtle.Turtle()  #floor but by sys only
@@ -113,6 +114,8 @@ ff = turtle.Turtle()  #floor but by sys only
 #player-turtles:
 f = turtle.Turtle()  #floor-turtle (player-usable)
 
+m.hideturtle()
+m.penup()
 t.hideturtle
 l.hideturtle()
 e.hideturtle()
@@ -207,6 +210,7 @@ def bg_bottom():
 
 def sp_presets():  #spikes
     global spike_spawntime
+    global spike_height
     spike_spawntime = True
     bg_presets()
     sp.hideturtle()
@@ -223,6 +227,20 @@ def sp_presets():  #spikes
     sp.backward(50)
     bg_bottom()
     if spike_spawntime == True:
+        if stair_amount > 0:
+            spike_height = 0
+            for growing_spikes in range(20):
+                sp.stamp()
+                #sp.right(90)
+                sp.seth(0)
+                sp.forward(30)
+                sp.left(90)
+                sp.forward(spike_height)
+                sp.shapesize(stretch_wid = 2, stretch_len = 2 + spike_height, outline = 1)
+                spike_height += 2
+                if spike_height >= 10:
+                    spike_height = 8
+                screen.update()
         for spikes in range(20):
             sp.stamp()
             #sp.right(90)
@@ -292,6 +310,12 @@ def elf_spawner():
     global fall
     global quantity
     global elves
+    global e_pos_0
+    global e_pos_1
+    global e_pos_2
+    global e_pos_3
+    global e_pos_4
+    global e_pos_5
     e_presets()
     # if puzzle_number == 1:
         #hole_patched = False #test
@@ -303,7 +327,29 @@ def elf_spawner():
         e.pendown()
         f_setup()
         e.speed(1)
-        e.goto(elf_rightmost)
+        if puzzle_number in [1, 2]:
+            e.goto(elf_rightmost)
+        if puzzle_number == 3:
+            e.goto(e_pos_0)
+            e.left(90)
+            e.forward(15)
+            e.seth(0)
+            e.goto(e_pos_1)
+            e.left(90)
+            e.forward(15)
+            e.goto(e_pos_2)
+            e.seth(0)
+            e.left(90)
+            e.forward(15)
+            e.goto(e_pos_3)
+            e.seth(0)
+            e.left(90)
+            e.forward(15)
+            e.goto(e_pos_4)
+            e.seth(0)
+            e.left(90)
+            e.forward(15)
+            e.goto(e_pos_5)
         obstacle_checker()
         quantity -= 1
         if quantity > 1:
@@ -530,21 +576,36 @@ def puzzle_2():
 
 def ff_stairs():
     global stair_amount
+    # global e_point
     ff.pendown()
     for stairs in range(stair_amount):
         ff.seth(0)
         ff.forward(25)
+        # m.goto(ff.pos())
         ff.left(90)
         ff.forward(5)
+    # f.hideturtle()
+    # f.penup()
+    # f.goto(ff.pos())
+    stair_amount = 0
+    return
 
 def puzzle_3():
     global puzzle_number
     global instant_trace
     global stair_amount
+    global spike_spawntime
+    global e_pos_1
+    global e_pos_2
+    global e_pos_3
+    global e_pos_4
+    global e_pos_5
     if puzzle_number != 3:
         next_level()
     puzzle_number = 3
+    stair_amount = 5
     sides()
+    spike_spawntime = True
     sp_presets()
     screen.update()
     instant_trace = True
@@ -555,10 +616,64 @@ def puzzle_3():
     ff.speed(5)
     ff.goto(leftmost)
     ff.pendown()
-    stair_amount = 5
+    m.goto(ff.pos())
+    m.seth(0)
+    m.forward(15)
+    e_pos_0 = m.pos()
+    m.left(90)
+    m.forward(15)
+    m.seth(0)
+    m.forward(15)
+    e_pos_1 = m.pos()
+    m.left(90)
+    m.forward(15)
+    m.seth(0)
+    m.forward(15)
+    e_pos_2 = m.pos()
+    m.left(90)
+    m.forward(15)
+    m.seth(0)
+    m.forward(15)
+    e_pos_3 = m.pos()
+    m.left(90)
+    m.forward(15)
+    m.seth(0)
+    m.forward(15)
+    e_pos_4 = m.pos()
+    m.left(90)
+    m.forward(15)
+    m.seth(0)
+    m.forward(15)
+    e_pos_5 = m.pos()
+    # m.backward(10)
+    # m.left(90)
+    # m.forward(10)
+    # e_pos_1 = m.pos()
+    # m.backward(10)
+    # m.seth(0)
+    # m.forward(10)
+    # m.seth(0)
+    # m.left(90)
+    # m.forward(15)
+    # m.seth(0)
+    # m.backward(10)
+    # e_pos_2 = m.pos()
+    # m.forward(10)
+    # m.seth(0)
+    # m.forward(25)
+    # e_pose_3 = m.pos()
+    # m.backward(10)
+    # m.left(90)
+    # m.forward(15)
+    # e_pos_4 = m.pos()
+    # m.seth(0)
+    # # m.forward
     ff_stairs()  #5 stairs
     ff.seth(0)
     ff.pendown()
+    f.hideturtle()
+    f.penup()
+    f.goto(ff.pos())
     ff.forward(25)
     ff.penup()
     ff.forward(25)  #floor-gap
@@ -582,6 +697,9 @@ def turtle_edits(player_build):
             elf_time = "y"
             return
         if letter in ["f", "F"]:
+            if puzzle_number == 3:
+                current_construction_site = f.pos()
+                floor_length = 25
             f_presets()
             f.goto(current_construction_site)
             # f.right(90)
@@ -673,6 +791,7 @@ for gap in range(5):
     print(" ")
 
 slow_print("You did it!", secs)
+ff.clear()
 print(" ")
 elf_time = "n/a"
 
