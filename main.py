@@ -19,6 +19,7 @@ quantity = 0
 elves = 3
 
 floor_length = 50
+hole_made = False
 
 #festive_color = "#A76D60"
 
@@ -79,8 +80,12 @@ rightmost = (p_max, 0)
 rightest = (p_max - 200, 0)
 elf_rightmost = (p_max, 10)
 elf_leftmost = (n_max, 10)
-sp_leftmost = (n_max, d_max + 50)
-sp_rightmost = (p_max, d_max - 50)
+sp_leftmost = (n_max, d_max + 100)
+sp_rightmost = (p_max, d_max + 100)
+sp_left_pos = (n_max, d_max)
+sp_right_pos = (p_max, d_max + 100)
+sp_left_neg = (n_max, d_max + 100)
+sp_right_neg = (n_max, d_max)
 
 t = turtle.Turtle()  #text-turtle
 l = turtle.Turtle()  #lighting-effect-turtle
@@ -104,6 +109,7 @@ ff.hideturtle()
 f.hideturtle()
 sp.hideturtle()
 bg.hideturtle()
+p.hideturtle()
 
 construction_site_1 = (-20, 0)  #construction sites' y-values hopefully always same value at elast for first/first few stage(s)
 current_construction_site = construction_site_1
@@ -120,16 +126,19 @@ def obstacle_checker():
     global hole_patched
     global puzzle_number
     global level_up
+    global hole_made
     if puzzle_number == 1:
         if hole_patched == True:
             level_up = True
             next_level()
+            hole_patched = False
             return
     if puzzle_number == 2:
         if hole_patched == True:
-            if hole_made == True:
+            if hole_patched == True:
                 level_up = True
                 next_level()
+                hole_patched = False
                 return
     # if e.distance(f) < 1:
 
@@ -184,7 +193,7 @@ def bg_bottom():
         bg_presets()
         bg.stamp()
 
-def sp_presets():
+def sp_presets():  #spikes
     global spike_spawntime
     spike_spawntime = True
     bg_presets()
@@ -272,37 +281,40 @@ def elf_spawner():
     global quantity
     global elves
     e_presets()
-    if puzzle_number == 1:
+    # if puzzle_number == 1:
         #hole_patched = False #test
-        if hole_patched == True and solved == True:
-            ready = True
-            e.penup()
-            e_falling()
-            e.pendown()
-            f_setup()
-            e.speed(1)
-            e.goto(elf_rightmost)
-            obstacle_checker()
-            quantity -= 1
-            if quantity > 1:
-                quantity = elves
-                for elves_sent in range(elves):
-                    e_appearance()
-                    e_falling()
-                    e.speed(1)
-                    e.goto(elf_rightmost)
-                    elves -= 1
-                    if elves == 0:
-                        quantity = 0
-                        return
-        else:
-            if e.distance(f) <= 1:
-                fall = True
-                oof_fell()
-        return
-    if puzzle_number == 2:
-        if hole_patched == True and solved == True:
-            ready = True
+    if hole_patched == True and solved == True:
+        ready = True
+        e.showturtle()
+        e.penup()
+        e_falling()
+        e.pendown()
+        f_setup()
+        e.speed(1)
+        e.goto(elf_rightmost)
+        obstacle_checker()
+        quantity -= 1
+        if quantity > 1:
+            quantity = elves
+            for elves_sent in range(elves):
+                e_appearance()
+                e_falling()
+                e.speed(1)
+                e.goto(elf_rightmost)
+                elves -= 1
+                if elves == 0:
+                    quantity = 0
+                    return
+    else:
+        if e.distance(f) <= 1:
+            fall = True
+            oof_fell()
+    return
+    # if puzzle_number == 2:
+    #     if hole_patched == True and solved == True:
+    #         ready = True
+    #         obstacle_checker()
+
        
 def f_presets():
     global done
@@ -349,7 +361,7 @@ def s_presets():
     s.seth(0)
     s.left(90)
 
-def sides():
+def sides():  #mountains
     s_presets()
     #s.goto(leftest)
     s.goto(-150, 0)
@@ -377,7 +389,7 @@ def puzzle_1():
     screen.bgcolor("#22223B")  #dark-navy sky blue
     sides()
     sp_presets()
-    sp.showturtle()
+    #sp.showturtle()
     screen.update()
     puzzle_number = 1
     #screen.clear()
@@ -398,36 +410,82 @@ def puzzle_1():
     # ff.pendown()
     # ff.goto(rightmost)
     #elf_spawner()
+    ff.hideturtle()
     ff.goto(leftmost)
     ff.pendown()
     ff.speed(5)
     ff.seth(0)
-    ff.goto(-20, 0)
+    ff.goto(-50, 0)
     ff.penup()
-    ff.forward(25)
+    ff.forward(50)
     ff.pendown()
     ff.goto(rightmost)
+    ff.penup()
     #elf_spawner()
 
 def puzzle_2():
     global puzzle_number
     global instant_trace
-    next_level()
+    #next_level()
     puzzle_number = 2
     sides()
     sp_presets()
-    sp.showturtle()
+    #sp.showturtle()
     screen.update()
-    instant_trace = False
+    instant_trace = True  #or False?
+    screen.tracer(0)
     fps()
-    screen.tracer(1)
     f_presets()
     ff_presets()
     ff.speed(5)
     ff.goto(leftmost)
     ff.seth(0)
-    ff.left(180)
-    ff.forward
+    ff.pendown()
+    ff.goto(-50, 0)
+    ff.penup()
+    ff.goto(0, 0)
+    ff.pendown()
+    ff.goto(rightmost)
+    ff.penup()
+    return
+
+def p_clear():
+    p.clear()
+
+def p_presets():
+    global level_text
+    global puzzle_number
+    lvl_text_choices = ["Puzzle " + str(puzzle_number) + "!", "Next puzzle!", "Santa\'s watching...", "nice!"]
+    level_text = random.choice(lvl_text_choices)
+    p.hideturtle()
+    p.penup()
+    p.color("white", "white")
+    p.goto(0, 100)
+
+def make_way():
+    global level_up
+    if level_up == True:
+        level_up = False
+        e.clear()
+        e_presets()
+        e.hideturtle()
+        ff.clear()
+        f.clear()
+
+def next_level():
+    global level_up
+    global puzzle_number
+    if level_up == True:
+        puzzle_number += 1
+        p_presets()
+        p.write(level_text, align = "center", font = ("Courier New", 15, "italic"))
+        screen.ontimer(p_clear, 3000)
+        if puzzle_number == 2:
+            screen.ontimer(make_way, 2500)
+            puzzle_2()
+        # if puzzle_number == 3:
+        #     puzzle_3()
+        return
 
 def turtle_edits(player_build):
     global current_construction_site
@@ -437,9 +495,13 @@ def turtle_edits(player_build):
     global solved
     global done
     global floor_length
+    global puzzle_number
     #global player_build
     #player_build = letter # or the other way around..?
     for letter in player_build:
+        if letter in ["n", "N"]:
+            elf_time = "y"
+            return
         if letter in ["f", "F"]:
             f_presets()
             f.goto(current_construction_site)
@@ -463,14 +525,17 @@ def turtle_edits(player_build):
                 elf_spawner()
                 return
             if elf_time == "n":
-                separated_print("FIIIINE.", secs)
-                print(" ")
-                slow_print("Starting in 5...", secs)
-                print(" ")
-                slow_print("4, 3, 2, 1, 0", 0.3)
-                print(" ")
-                elf_spawner()
-                return
+                if puzzle_number == 1:
+                    separated_print("FIIIINE.", secs)
+                    print(" ")
+                    slow_print("Starting in 5...", secs)
+                    print(" ")
+                    slow_print("4, 3, 2, 1, 0", 0.3)
+                    print(" ")
+                    elf_spawner()
+                    return
+                else:
+                    return
         else:
             print("[SYS]: Please try pressing \"f\" or \"F\"")
             turtle_edits(player_build)
@@ -518,7 +583,29 @@ f.hideturtle()  #???
 #f_presets()
 player_build = input("Try it out on this puzzle! (Press \"F\" or \"f\" to cover up the hole.)")
 turtle_edits(player_build)
+elf_time = "n/a"
 puzzle_2()
+for gap in range(5):
+    print(" ")
+slow_print("Nice job, but that was an easy one. Here\'s the real format: (rmb: you can only type one letter at a time!!)", secs)
+print(" ")
+player_build = input("First fix?  ")
+turtle_edits(player_build)
+print(" ")
+player_build = input("2nd fix?  (type \"n\" or \"N\" if none)  ")
+turtle_edits(player_build)
+print(" ")
+if elf_time == "n":
+    print(" ")
+    slow_print(">> Look closely at the puzzle! Are you sure you aren't already done?", secs)
+    print(" ")
+    elf_time = input("Type \"y\" or \"n\":  ")
+    turtle_edits(player_build)
+for gap in range(5):
+    print(" ")
+
+slow_print("You did it!", secs)
+print(" ")
 
 def l_presets():
     global festive_color_light
@@ -549,33 +636,6 @@ def loading_done():
     l_presets()
     t_presets()
 
-def p_presets():
-    global level_text
-    global puzzle_number
-    lvl_text_choices = ["Puzzle " + str(puzzle_number) + "!", "Next puzzle!", "Santa\'s watching...", "nice!"]
-    level_text = random.choice(lvl_text_choices)
-    p.hideturtle()
-    p.penup()
-    p.color("white", "white")
-    p.goto(0, 100)
-
-def p_clear():
-    p.clear()
-
-def next_level():
-    global level_up
-    global puzzle_number
-    if level_up == True:
-        puzzle_number += 1
-        level_up = False
-        p_presets()
-        p.write(level_text, align = "center", font = ("Courier New", 15, "italic"))
-        screen.ontimer(p_clear, 3000)
-        if puzzle_number == 2:
-            puzzle_2()
-        # if puzzle_number == 3:
-        #     puzzle_3()
-        return
 
 loading_done()
 
