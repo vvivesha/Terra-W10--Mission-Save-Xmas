@@ -20,6 +20,7 @@ elves = 3
 
 floor_length = 50
 hole_made = False
+stair_amount = 5
 
 #festive_color = "#A76D60"
 
@@ -62,6 +63,17 @@ def slow_print(text, delay):
     for letter in text:
         print(letter, flush = True, end = "")
         sleep(delay)
+
+def load_msg_randomizer():
+    global secs
+    global load_msgs
+    load_messages = ["LOADING... :>", "We know that it\'s cold up there, but give us a hot second to load, tyy!", "Time is of the essence! Dw, we're getting there :D"]
+    load_msgs = random.choice(load_messages)
+    print(" ")
+    print(" ")
+    separated_print(load_msgs, secs)
+    print(" ")
+    print(" ")
 
 import turtle
 screen = turtle.Screen()
@@ -361,6 +373,35 @@ def s_presets():
     s.seth(0)
     s.left(90)
 
+def l_presets():
+    global festive_color_light
+    global festive_color_dark
+    #global festive_color_2
+    global text_color
+    global theme_color
+    #global text_color_2
+    
+    l.hideturtle()
+    l.penup()
+    l.goto(-20, 50)
+    color_chooser()
+    l.color(festive_color_dark, festive_color_light)
+    l.stamp()
+
+def t_presets():
+    global festive_color_light
+    global festive_color_dark
+    global text_color
+    #global festive_color_2
+    t.hideturtle()
+    t.penup()
+    t.color(festive_color_dark, festive_color_dark)
+
+def loading_done():
+    fps()
+    l_presets()
+    t_presets()
+
 def sides():  #mountains
     s_presets()
     #s.goto(leftest)
@@ -448,6 +489,40 @@ def puzzle_2():
     ff.goto(rightmost)
     ff.penup()
     return
+
+def ff_stairs():
+    global stair_amount
+    ff.pendown()
+    for stairs in range(stair_amount):
+        ff.seth(0)
+        ff.forward(25)
+        ff.left(90)
+        ff.forward(5)
+
+def puzzle_3():
+    global puzzle_number
+    global instant_trace
+    global stair_amount
+    puzzle_number = 3
+    sides()
+    sp_presets()
+    screen.update()
+    instant_trace = True
+    screen.tracer(0)
+    fps()
+    ff_presets()
+    f_presets()
+    ff.speed(5)
+    ff.goto(leftmost)
+    ff.pendown()
+    stair_amount = 5
+    ff_stairs()  #5 stairs
+    ff.penup()
+    ff.seth(0)
+    ff.forward(25)  #floor-gap
+    ff.pendown()
+    ff.goto(rightmost)
+    ff.penup()
 
 def p_clear():
     p.clear()
@@ -553,17 +628,6 @@ for gap in range(3):
     print(" ")
 slow_print("Perfect! Please take a hot second to resize both this and the other window as needed. You\'ll want to have both at-hand for your convenience as you save Christmas!", secs)
 
-def load_msg_randomizer():
-    global secs
-    global load_msgs
-    load_messages = ["LOADING... :>", "We know that it\'s cold up there, but give us a hot second to load, tyy!", "Time is of the essence! Dw, we're getting there :D"]
-    load_msgs = random.choice(load_messages)
-    print(" ")
-    print(" ")
-    separated_print(load_msgs, secs)
-    print(" ")
-    print(" ")
-
 load_msg_randomizer()
 
 print(" ")
@@ -606,35 +670,7 @@ for gap in range(5):
 
 slow_print("You did it!", secs)
 print(" ")
-
-def l_presets():
-    global festive_color_light
-    global festive_color_dark
-    #global festive_color_2
-    global text_color
-    global theme_color
-    #global text_color_2
-    
-    l.hideturtle()
-    l.penup()
-    l.goto(-20, 50)
-    color_chooser()
-    l.color(festive_color_dark, festive_color_light)
-    l.stamp()
-
-def t_presets():
-    global festive_color_light
-    global festive_color_dark
-    global text_color
-    #global festive_color_2
-    t.hideturtle()
-    t.penup()
-    t.color(festive_color_dark, festive_color_dark)
-
-def loading_done():
-    fps()
-    l_presets()
-    t_presets()
+puzzle_3()
 
 
 loading_done()
