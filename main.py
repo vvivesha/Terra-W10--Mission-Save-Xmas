@@ -397,6 +397,44 @@ def t_presets():
     t.penup()
     t.color(festive_color_dark, festive_color_dark)
 
+def p_clear():
+    p.clear()
+
+def p_presets():
+    global level_text
+    global puzzle_number
+    lvl_text_choices = ["Puzzle " + str(puzzle_number) + "!", "Next puzzle!", "Santa\'s watching...", "nice!"]
+    level_text = random.choice(lvl_text_choices)
+    p.hideturtle()
+    p.penup()
+    p.color("white", "white")
+    p.goto(0, 100)
+
+def make_way():
+    global level_up
+    if level_up == True:
+        level_up = False
+        e.clear()
+        e_presets()
+        e.hideturtle()
+        ff.clear()
+        f.clear()
+
+def next_level():
+    global level_up
+    global puzzle_number
+    if level_up == True:
+        puzzle_number += 1
+        p_presets()
+        p.write(level_text, align = "center", font = ("Courier New", 15, "italic"))
+        screen.ontimer(p_clear, 3000)
+        if puzzle_number in [2, 3]:
+            screen.ontimer(make_way, 2500)
+            puzzle_2()
+        # if puzzle_number == 3:
+        #     puzzle_3()
+        return
+
 def loading_done():
     fps()
     l_presets()
@@ -503,6 +541,8 @@ def puzzle_3():
     global puzzle_number
     global instant_trace
     global stair_amount
+    if puzzle_number != 3:
+        next_level()
     puzzle_number = 3
     sides()
     sp_presets()
@@ -517,50 +557,14 @@ def puzzle_3():
     ff.pendown()
     stair_amount = 5
     ff_stairs()  #5 stairs
-    ff.penup()
     ff.seth(0)
+    ff.pendown()
+    ff.forward(25)
+    ff.penup()
     ff.forward(25)  #floor-gap
     ff.pendown()
     ff.goto(rightmost)
     ff.penup()
-
-def p_clear():
-    p.clear()
-
-def p_presets():
-    global level_text
-    global puzzle_number
-    lvl_text_choices = ["Puzzle " + str(puzzle_number) + "!", "Next puzzle!", "Santa\'s watching...", "nice!"]
-    level_text = random.choice(lvl_text_choices)
-    p.hideturtle()
-    p.penup()
-    p.color("white", "white")
-    p.goto(0, 100)
-
-def make_way():
-    global level_up
-    if level_up == True:
-        level_up = False
-        e.clear()
-        e_presets()
-        e.hideturtle()
-        ff.clear()
-        f.clear()
-
-def next_level():
-    global level_up
-    global puzzle_number
-    if level_up == True:
-        puzzle_number += 1
-        p_presets()
-        p.write(level_text, align = "center", font = ("Courier New", 15, "italic"))
-        screen.ontimer(p_clear, 3000)
-        if puzzle_number == 2:
-            screen.ontimer(make_way, 2500)
-            puzzle_2()
-        # if puzzle_number == 3:
-        #     puzzle_3()
-        return
 
 def turtle_edits(player_build):
     global current_construction_site
@@ -670,7 +674,18 @@ for gap in range(5):
 
 slow_print("You did it!", secs)
 print(" ")
+elf_time = "n/a"
+
 puzzle_3()
+for gap in range(5):
+    print(" ")
+slow_print("Here's something new for you to try out: ", secs)
+print(" ")
+player_build = input("1st fix:  ")
+turtle_edits(player_build)
+print(" ")
+player_build = input("2nd fix?  (again, type \"n\" or \"N\" if the pathway is already elf-ready)  ")
+turtle_edits(player_build)
 
 
 loading_done()
