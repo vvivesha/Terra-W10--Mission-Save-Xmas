@@ -22,6 +22,13 @@ floor_length = 50
 hole_made = False
 stair_amount = 0
 
+e_pos_0 = (0, 0)
+e_pos_1 = (0, 0)
+e_pos_2 = (0, 0)
+e_pos_3 = (0, 0)
+e_pos_4 = (0, 0)
+e_pos_5 = (0, 0)
+
 #festive_color = "#A76D60"
 
 def color_chooser():
@@ -332,24 +339,25 @@ def elf_spawner():
         if puzzle_number == 3:
             e.goto(e_pos_0)
             e.left(90)
-            e.forward(15)
+            e.forward(6)
             e.seth(0)
             e.goto(e_pos_1)
             e.left(90)
-            e.forward(15)
+            e.forward(6)
             e.goto(e_pos_2)
             e.seth(0)
             e.left(90)
-            e.forward(15)
+            e.forward(6)
             e.goto(e_pos_3)
             e.seth(0)
             e.left(90)
-            e.forward(15)
+            e.forward(6)
             e.goto(e_pos_4)
             e.seth(0)
             e.left(90)
-            e.forward(15)
+            e.forward(6)
             e.goto(e_pos_5)
+            e.goto(elf_rightmost)
         obstacle_checker()
         quantity -= 1
         if quantity > 1:
@@ -576,6 +584,7 @@ def puzzle_2():
 
 def ff_stairs():
     global stair_amount
+    global current_construction_site
     # global e_point
     ff.pendown()
     for stairs in range(stair_amount):
@@ -588,6 +597,7 @@ def ff_stairs():
     # f.penup()
     # f.goto(ff.pos())
     stair_amount = 0
+    current_construction_site = ff.pos()
     return
 
 def puzzle_3():
@@ -595,6 +605,7 @@ def puzzle_3():
     global instant_trace
     global stair_amount
     global spike_spawntime
+    global e_pos_0
     global e_pos_1
     global e_pos_2
     global e_pos_3
@@ -618,32 +629,32 @@ def puzzle_3():
     ff.pendown()
     m.goto(ff.pos())
     m.seth(0)
-    m.forward(15)
+    m.forward(20)
     e_pos_0 = m.pos()
     m.left(90)
-    m.forward(15)
+    m.forward(10)
     m.seth(0)
-    m.forward(15)
+    m.forward(20)
     e_pos_1 = m.pos()
     m.left(90)
-    m.forward(15)
+    m.forward(10)
     m.seth(0)
-    m.forward(15)
+    m.forward(20)
     e_pos_2 = m.pos()
     m.left(90)
-    m.forward(15)
+    m.forward(10)
     m.seth(0)
-    m.forward(15)
+    m.forward(20)
     e_pos_3 = m.pos()
     m.left(90)
-    m.forward(15)
+    m.forward(10)
     m.seth(0)
-    m.forward(15)
+    m.forward(20)
     e_pos_4 = m.pos()
     m.left(90)
-    m.forward(15)
+    m.forward(10)
     m.seth(0)
-    m.forward(15)
+    m.forward(20)
     e_pos_5 = m.pos()
     # m.backward(10)
     # m.left(90)
@@ -672,8 +683,8 @@ def puzzle_3():
     ff.seth(0)
     ff.pendown()
     f.hideturtle()
-    f.penup()
-    f.goto(ff.pos())
+    # f.penup()
+    # f.goto(ff.pos())
     ff.forward(25)
     ff.penup()
     ff.forward(25)  #floor-gap
@@ -700,19 +711,29 @@ def turtle_edits(player_build):
             if puzzle_number == 3:
                 current_construction_site = f.pos()
                 floor_length = 25
-            f_presets()
-            f.goto(current_construction_site)
-            # f.right(90)
-            # f.forward(0)
-            f.seth(0)
-            f.left(180)#or right 180 degrees
-            f.forward(25)
-            f.left(180)  
-            f.pendown()
-            f.forward(floor_length)
-            done = True
-            f_presets()
-            screen.update()
+                f_presets()
+                f.pendown()
+                f.goto(current_construction_site)
+                f.seth(0)
+                f.forward(floor_length)
+                f.penup()
+                f_presets()
+                done = True
+                screen.update()
+            if puzzle_number in [1, 2]:
+                f_presets()
+                f.goto(current_construction_site)
+                # f.right(90)
+                # f.forward(0)
+                f.seth(0)
+                f.left(180)#or right 180 degrees
+                f.forward(25)
+                f.left(180)  
+                f.pendown()
+                f.forward(floor_length + 15)
+                done = True
+                f_presets()
+                screen.update()
             print("[SYS]: \"" + player_build + "\" was pressed")
             elf_time = input("Ready? (y/n)  ")
             if elf_time == "y":
