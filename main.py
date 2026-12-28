@@ -23,6 +23,8 @@ hole_made = False
 stair_amount = 0
 fixes_done = 0
 
+f_error = False
+
 e_pos_0 = (0, 0)
 e_pos_1 = (0, 0)
 e_pos_2 = (0, 0)
@@ -778,6 +780,7 @@ def turtle_edits(player_build):
     global floor_length
     global puzzle_number
     global fixes_done
+    global f_error
     #global player_build
     #player_build = letter # or the other way around..?
     for letter in player_build:
@@ -881,7 +884,9 @@ def turtle_edits(player_build):
                     return
         else:
             print("[SYS]: Please try pressing \"f\" or \"F\"")
-            turtle_edits(player_build)
+            f_error = True
+            return
+            #turtle_edits(player_build)
 
 slow_print("Welcome, Elf! Santa needs you. Gather your tools and let\'s go!!", 0.005)
 print(" ")
@@ -1006,6 +1011,23 @@ if player_build not in ["h", "H"]:
         turtle_edits(player_build)
 if player_build in ["H", "h"]:
     turtle_edits(player_build)
+if f_error == True:
+    print(" ")
+    slow_print("Sys. glitch! Don\'t worry, just retry your previous action.", secs)
+    print(" ")
+    f_error = False
+    turtle_edits(player_build)
+    slow_print("Error, still?", secs)
+    print(" ")
+    skip = input("Would you like to skip this stage?  (y/n)  ")
+    if skip == "y":
+        elf_time = "y"
+        elf_spawner()
+    if skip == "n":
+        print(" ")
+        slow_print("retrying...", secs)
+        print(" ")
+        turtle_edits(player_build)
 print(" ")
 elf_time = input("Ready for the elf?  (y/n)  ")
 if elf_time == "y":
