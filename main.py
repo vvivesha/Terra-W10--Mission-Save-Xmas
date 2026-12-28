@@ -21,6 +21,7 @@ elves = 3
 floor_length = 50
 hole_made = False
 stair_amount = 0
+fixes_done = 0
 
 e_pos_0 = (0, 0)
 e_pos_1 = (0, 0)
@@ -721,6 +722,7 @@ def turtle_edits(player_build):
         if letter in ["f", "F"]:
             fixes_done = 0  #0/2
             if puzzle_number == 4:
+                fixes_done = 0
                 if fixes_done == 0:
                     current_construction_site = (-75, 35)
                     floor_length = 25
@@ -728,11 +730,13 @@ def turtle_edits(player_build):
                     f.penup()
                     f.goto(current_construction_site)
                     f.seth(0)
+                    f.pendown()
                     f.forward(floor_length)
                     f.penup()
                     f_presets()
                     screen.update()
                     fixes_done += 1
+                    elf_time = input("Ready? (y/n)  ")
                     return
                 if fixes_done == 1:
                     current_construction_site = (25, -15)
@@ -740,12 +744,14 @@ def turtle_edits(player_build):
                     f_presets()
                     f.penup()
                     f.goto(current_construction_site)
+                    f.pendown()
                     f.seth(0)
                     f.forward(floor_length)
                     f.penup()
-                    f.presets()
+                    f_presets()
                     screen.update()
                     fixes_done += 1
+                    elf_time = input("Ready? (y/n)  ")
                     return
             if puzzle_number == 3:
                 current_construction_site = f.pos()
@@ -890,6 +896,7 @@ print(" ")
 player_build = input("2nd Fix?  (type \"n\" or \"N\" if none is needed)  ")
 turtle_edits(player_build)
 
+turtle_edits(player_build)
 
 loading_done()
 
