@@ -121,7 +121,9 @@ ff = turtle.Turtle()  #floor but by sys only
 
 #player-turtles:
 f = turtle.Turtle()  #floor-turtle (player-usable)
+h = turtle.Turtle()  #hole-/tunnel-turtle (alos player-usable)
 
+h.hideturtle()
 m.hideturtle()
 m.penup()
 t.hideturtle
@@ -335,6 +337,26 @@ def elf_spawner():
         e.pendown()
         f_setup()
         e.speed(1)
+        if puzzle_number == 4:
+            e.penup()
+            e.goto(elf_leftmost)
+            e.pendown()
+            e.goto(-100, 35)
+            e.seth(0)
+            e.forward(75)
+            e.goto(0, -15)
+            e.seth(0)
+            e.forward(75)
+            e.goto(elf_rightmost)
+        if puzzle_number == 5:
+            e.penup()
+            e.goto(elf_leftmost)
+            e.pendown()
+            e.goto(-25, 25)
+            e.seth(0)
+            e.forward(100)
+            e.seth(0)
+            e.goto(elf_rightmost)
         if puzzle_number in [1, 2]:
             e.goto(elf_rightmost)
         if puzzle_number == 3:
@@ -401,6 +423,13 @@ def f_presets():
         f.left(90)
         f.forward(10)
         done = False
+
+def h_presets():
+    h.hideturtle()
+    h.penup()
+    h.shape("square")
+    h.color("brown", "brown")
+    h.pensize(8)
 
 def f_setup():  #for prepping for elf-release!
     global floor_length
@@ -725,11 +754,11 @@ def puzzle_5():
     ff.forward(50)
     ff.goto(-25, 25)
     ff.seth(0)
+    ff.forward(50)
     ff.color("red", "red")
     ff.pensize(10)
-    ff.forward(50)  #needs Hole ("h")
     ff.left(90)
-    ff.forward(50)
+    ff.forward(50)  #needs Hole ("h")
     ff.seth(0)
     ff.forward(50)
     ff.right(90)
@@ -755,6 +784,16 @@ def turtle_edits(player_build):
         if letter in ["n", "N"]:
             elf_time = "y"
             return
+        if letter in ["h", "H"]:
+            if puzzle_number == 5:
+                current_construction_site = (25, 25)
+                floor_length = 50  #just reusing this varaible for the hole feature, too
+                h_presets()
+                h.penup()
+                h.goto(current_construction_site)
+                h.pendown()
+                h.seth(0)
+                h.forward(50)
         if letter in ["f", "F"]:
             # fixes_done = 0  #0/2
             if puzzle_number == 4:
@@ -959,15 +998,31 @@ lined_print("WHF", secs)
 print(" ")
 slow_print("Wall, Hole, and Floor. Which should you use to fix this pathways for the elves??", secs)
 player_build = input("First fix:  ")
-if player_build not in ["w", "W"]:
+if player_build not in ["h", "H"]:
     print(" ")
     slow_print("Try again!!", secs)
     player_build = input("First fix (but it\'s your 2nd attempt..)  ")
-    if player_build in ["W", "w"]:
+    if player_build in ["h", "H"]:
         turtle_edits(player_build)
-if player_build in ["W", "w"]:
+if player_build in ["H", "h"]:
     turtle_edits(player_build)
+print(" ")
+elf_time = input("Ready for the elf?  (y/n)  ")
+if elf_time == "y":
+    elf_spawner()
+if elf_time == "n":
+    print(" ")
+    slow_print("You sure?", secs)
+    print(" ")
+    elf_time = input("Are you ready ... now??  (y/n)  ")
+    if elf_time == "y":
+        elf_spawner()
+    if elf_time == "n":
+        print(" ")
+        slow_print("Naw, ima call in that elf, now :P", secs)
+        elf_time = "y"
+        elf_spawner()
 
-loading_done()
+#loading_done()
 
 screen.mainloop()
