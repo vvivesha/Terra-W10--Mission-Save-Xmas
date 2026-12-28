@@ -656,29 +656,6 @@ def puzzle_3():
     m.seth(0)
     m.forward(20)
     e_pos_5 = m.pos()
-    # m.backward(10)
-    # m.left(90)
-    # m.forward(10)
-    # e_pos_1 = m.pos()
-    # m.backward(10)
-    # m.seth(0)
-    # m.forward(10)
-    # m.seth(0)
-    # m.left(90)
-    # m.forward(15)
-    # m.seth(0)
-    # m.backward(10)
-    # e_pos_2 = m.pos()
-    # m.forward(10)
-    # m.seth(0)
-    # m.forward(25)
-    # e_pose_3 = m.pos()
-    # m.backward(10)
-    # m.left(90)
-    # m.forward(15)
-    # e_pos_4 = m.pos()
-    # m.seth(0)
-    # # m.forward
     ff_stairs()  #5 stairs
     ff.seth(0)
     ff.pendown()
@@ -691,6 +668,39 @@ def puzzle_3():
     ff.pendown()
     ff.goto(rightmost)
     ff.penup()
+    screen.update()
+
+def puzzle_4():
+    global puzzle_number
+    if puzzle_number != 4:
+        next_level()
+    puzzle_number = 4
+    spike_spawntime = True
+    sp_presets()
+    sides()
+    screen.update()
+    ff_presets()
+    ff.speed(5)
+    f_presets()
+    ff.penup()
+    ff.goto(leftmost)
+    ff.pendown()
+    ff.goto(-100, 35)
+    ff.seth(0)
+    ff.forward(25)
+    ff.penup()
+    ff.forward(25)
+    ff.pendown()
+    ff.forward(25)
+    ff.goto(0, -15)
+    ff.seth(0)
+    ff.forward(25)
+    ff.penup()
+    ff.forward(25)
+    ff.pendown()
+    ff.foward(25)
+    ff.goto(rightmost)
+    screen.update()
 
 def turtle_edits(player_build):
     global current_construction_site
@@ -825,6 +835,22 @@ player_build = input("1st fix:  ")
 turtle_edits(player_build)
 print(" ")
 player_build = input("2nd fix?  (again, type \"n\" or \"N\" if the pathway is already elf-ready)  ")
+turtle_edits(player_build)
+
+elf_time = "n/a"
+for gap in range(5):
+    print(" ")
+slow_print("... you might need a promotion..", secs)
+print(" ")
+lined_print("BUT.. ", secs)
+print(" ")
+separted_print("There's more >:)", secs)
+print(" ")
+puzzle_4()
+player_build = input("1st Fix:  ")
+turtle_edits(player_build)
+print(" ")
+player_build = input("2nd Fix?  (type \"n\" or \"N\" if none is needed)  ")
 turtle_edits(player_build)
 
 
