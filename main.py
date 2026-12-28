@@ -673,6 +673,7 @@ def puzzle_3():
 
 def puzzle_4():
     global puzzle_number
+    global spike_spawntime
     if puzzle_number != 4:
         next_level()
     puzzle_number = 4
@@ -703,6 +704,41 @@ def puzzle_4():
     ff.goto(rightmost)
     screen.update()
 
+def puzzle_5():
+    global puzzle_number
+    global spike_spawntime
+    if puzzle_number != 5:
+        next_level()
+    puzzle_number = 5
+    sides()
+    spike_spawntime = True
+    sp_presets()
+    screen.update()
+    ff_presets()
+    f_presets()
+    ff.clear()
+    f.clear()
+    ff.penup()
+    ff.goto(leftmost)
+    ff.pendown()
+    ff.seth(0)
+    ff.forward(50)
+    ff.goto(-25, 25)
+    ff.seth(0)
+    ff.color("red", "red")
+    ff.pensize(10)
+    ff.forward(50)  #needs Hole ("h")
+    ff.left(90)
+    ff.forward(50)
+    ff.seth(0)
+    ff.forward(50)
+    ff.right(90)
+    ff.forward(50)
+    ff.pensize(5)
+    ff.color("#EEFBF3", "#EEFBF3")
+    ff.goto(rightmost)
+    screen.update()
+
 def turtle_edits(player_build):
     global current_construction_site
     global elf_time
@@ -720,7 +756,7 @@ def turtle_edits(player_build):
             elf_time = "y"
             return
         if letter in ["f", "F"]:
-            fixes_done = 0  #0/2
+            # fixes_done = 0  #0/2
             if puzzle_number == 4:
                 fixes_done = 0
                 if fixes_done == 0:
@@ -752,6 +788,11 @@ def turtle_edits(player_build):
                     screen.update()
                     fixes_done += 1
                     elf_time = input("Ready? (y/n)  ")
+                    hole_patched = True
+                    solved = True
+                    elf_spawner()
+                    print(" ")
+                    slow_print("Sending an elf!", secs)
                     return
             if puzzle_number == 3:
                 current_construction_site = f.pos()
@@ -895,8 +936,37 @@ turtle_edits(player_build)
 print(" ")
 player_build = input("2nd Fix?  (type \"n\" or \"N\" if none is needed)  ")
 turtle_edits(player_build)
+if elf_time == "y" and fixes_done == 2:
+    hole_patched = True
+    solved = True
+    elf_spawner()
+    elf_time = "n/a"
 
-turtle_edits(player_build)
+slow_print("Not working?", secs)
+skip = input("Type \"skip\" to skip this level!  ")
+if skip == "skip":
+    elf_time = "n/a"
+    puzzle_5()
+
+print(" ")
+slow_print("Now something (in red) is obstructing elves' paths! They can\'t climb up this one...", secs)
+print(" ")
+slow_print("Are ya gonna help the elves do their jobs, or what..", secs)
+print(" ")
+separated_print("Toolbox:", secs)
+print(" ")
+lined_print("WHF", secs)
+print(" ")
+slow_print("Wall, Hole, and Floor. Which should you use to fix this pathways for the elves??", secs)
+player_build = input("First fix:  ")
+if player_build not in ["w", "W"]:
+    print(" ")
+    slow_print("Try again!!", secs)
+    player_build = input("First fix (but it\'s your 2nd attempt..)  ")
+    if player_build in ["W", "w"]:
+        turtle_edits(player_build)
+if player_build in ["W", "w"]:
+    turtle_edits(player_build)
 
 loading_done()
 
