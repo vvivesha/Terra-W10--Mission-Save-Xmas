@@ -10,7 +10,7 @@ theme_colors_light = ["#CEB8B8", "#A76D60", "#F2D0A4", "#FFECCC", "#C8D6AF", "#D
 theme_colors_dark = ["#A4303F", "#870058", "#002642", "#3F6C51", "#1F1A38", "#141113", "#32453D", "#0E251B", "#2D2440", "#224870"]
 for_bottom = False
 
-
+title_screen_bg = True
 ready = False
 instant_trace = True
 done = False
@@ -193,6 +193,7 @@ def e_appearance():
 
 def bg_presets():
     global for_bottom
+    global title_screen_bg
     bg.hideturtle()
     bg.penup()
     bg.seth(0)
@@ -201,12 +202,20 @@ def bg_presets():
     bg.shapesize(stretch_wid = 20, stretch_len = 10, outline = 1)
     if for_bottom == True:
         bg.goto(0, d_max)
-        bg.color("#06060a", "#06060a")  #dark indigo/navy/purplish color
+        if title_screen_bg == True:
+            bg.color("yellow", "red")
+            bg.stamp()
+        else:
+            bg.color("#06060a", "#06060a")  #dark indigo/navy/purplish color
         for_bottom = False
         return
     if for_bottom == False:
         bg.goto(0, u_max + 100)
-        bg.color("#3b3b67", "#3b3b67")  #light indigo/navy/ purplish color
+        if title_screen_bg == True:
+            bg.color("blue", "green")
+            bg.stamp()
+        else:
+            bg.color("#3b3b67", "#3b3b67")  #light indigo/navy/ purplish color
         for_bottom = True
         return
 
@@ -466,13 +475,23 @@ def l_presets():
     global text_color
     global theme_color
     #global text_color_2
-    
-    l.hideturtle()
-    l.penup()
-    l.goto(-20, 50)
-    color_chooser()
-    l.color(festive_color_dark, festive_color_light)
-    l.stamp()
+    global title_screen_bg
+    l.shape("circle")
+    len_variations = random.randint(3, 5)
+    width_variations = random.randint(1, 2)
+    l.shapesize(stretch_wid = int(width_variations), stretch_len = int(len_variations), outline = 2)
+    if title_screen_bg == True:
+        for lights in range(8):
+            rotation_pool = random.randint(1, 175)
+            x_coordinate_pool = random.randint(-200, 200)
+            y_coordinate_pool = random.randint(-200, 200)
+            l.hideturtle()
+            l.penup()
+            l.goto(x_coordinate_pool, y_coordinate_pool)
+            color_chooser()
+            l.left(rotation_pool)
+            l.color(festive_color_dark, festive_color_light)
+            l.stamp()
 
 def t_presets():
     global festive_color_light
@@ -888,6 +907,18 @@ def turtle_edits(player_build):
             return
             #turtle_edits(player_build)
 
+l_presets()
+bg_presets()
+title_screen_bg = False
+l.goto(0, 0)
+l.color("#6d2228", "#84a959") #red and green (shades)
+l.seth(0)
+l.left(90)
+l.shapesize(stretch_wid = 12, stretch_len = 3, outline = 2)
+l.stamp()
+l.color("black", "black")
+l.write("Mission Save Xmas", align = "center", font = ("Impact", 15, "bold"))
+
 slow_print("Welcome, Elf! Santa needs you. Gather your tools and let\'s go!!", 0.005)
 print(" ")
 slow_print("Now, are you a Novice or Expert Elf? (this will determine the speed of the text)", 0.005)
@@ -914,6 +945,8 @@ print(" ")
 slow_print("\"W\"-- Wall\n\"F\" -- Floor\n\"H\" -- Hole", secs)
 print(" ")
 input("<Press Enter to continue>")
+l.clear()
+bg.clear()
 puzzle_1()
 f.hideturtle()  #???
 #f_setup()
