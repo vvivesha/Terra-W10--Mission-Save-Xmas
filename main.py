@@ -698,7 +698,7 @@ def puzzle_4():
     ff.penup()
     ff.forward(25)
     ff.pendown()
-    ff.foward(25)
+    ff.forward(25)
     ff.goto(rightmost)
     screen.update()
 
@@ -711,6 +711,7 @@ def turtle_edits(player_build):
     global done
     global floor_length
     global puzzle_number
+    global fixes_done
     #global player_build
     #player_build = letter # or the other way around..?
     for letter in player_build:
@@ -718,6 +719,34 @@ def turtle_edits(player_build):
             elf_time = "y"
             return
         if letter in ["f", "F"]:
+            fixes_done = 0  #0/2
+            if puzzle_number == 4:
+                if fixes_done == 0:
+                    current_construction_site = (-75, 35)
+                    floor_length = 25
+                    f_presets()
+                    f.penup()
+                    f.goto(current_construction_site)
+                    f.seth(0)
+                    f.forward(floor_length)
+                    f.penup()
+                    f_presets()
+                    screen.update()
+                    fixes_done += 1
+                    return
+                if fixes_done == 1:
+                    current_construction_site = (25, -15)
+                    floor_length = 25
+                    f_presets()
+                    f.penup()
+                    f.goto(current_construction_site)
+                    f.seth(0)
+                    f.forward(floor_length)
+                    f.penup()
+                    f.presets()
+                    screen.update()
+                    fixes_done += 1
+                    return
             if puzzle_number == 3:
                 current_construction_site = f.pos()
                 floor_length = 25
@@ -844,8 +873,16 @@ slow_print("... you might need a promotion..", secs)
 print(" ")
 lined_print("BUT.. ", secs)
 print(" ")
-separted_print("There's more >:)", secs)
+separated_print("There's more >:)", secs)
 print(" ")
+ff.clear()
+sp.clear()
+f.clear()
+e.clear()
+ff_presets()
+sp_presets()
+f_presets()
+e_presets()
 puzzle_4()
 player_build = input("1st Fix:  ")
 turtle_edits(player_build)
